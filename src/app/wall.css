@@ -1,0 +1,291 @@
+/* Card wall: full-bleed mosaic of drifting library cards. */
+.w-wall {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: min(118vh, 1080px);
+  min-height: 640px;
+  margin-top: 40px;
+}
+.w-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 clamp(14px, 2.4vw, 40px);
+  -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  opacity: 0.95;
+}
+.w-col {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.w-track {
+  display: flex;
+  flex-direction: column;
+  animation: w-up var(--dur, 36s) linear infinite;
+  will-change: transform;
+}
+.w-col[data-rev="true"] .w-track {
+  animation-direction: reverse;
+}
+.w-wall:hover .w-track {
+  animation-play-state: paused;
+}
+.w-half {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 14px;
+}
+@keyframes w-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.w-item {
+  transition: transform 0.5s var(--ease-focus);
+}
+.w-item:hover {
+  transform: translateY(-3px);
+}
+.w-card {
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)), #0b0c0e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 18px 36px -22px rgba(0, 0, 0, 0.9);
+  color: #f6f3ec;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.w-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(246, 243, 236, 0.85);
+}
+.w-title span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: rgba(246, 243, 236, 0.4);
+}
+.w-big {
+  margin: 4px 0 0;
+  font: 500 clamp(26px, 2.4vw, 34px) / 1.05 var(--font-display), var(--font-inter), sans-serif;
+  letter-spacing: -0.035em;
+}
+.w-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: rgba(246, 243, 236, 0.45);
+}
+.w-bar {
+  display: block;
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: #f6f3ec;
+  box-shadow: 0 0 8px rgba(246, 243, 236, 0.5);
+}
+.w-meter,
+.w-rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-meter li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  font-size: 12px;
+  color: rgba(246, 243, 236, 0.75);
+}
+.w-meter li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.w-meter b {
+  font: 400 11.5px var(--font-geist-mono), monospace;
+  color: rgba(246, 243, 236, 0.6);
+}
+.w-meter i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  background: #f6f3ec;
+  box-shadow: 0 0 6px rgba(246, 243, 236, 0.5);
+}
+.w-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(246, 243, 236, 0.75);
+}
+.w-rows span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.w-rows svg {
+  width: 13px;
+  height: 13px;
+}
+.w-rows code {
+  font: 400 11.5px var(--font-geist-mono), monospace;
+  color: rgba(246, 243, 236, 0.5);
+}
+.w-ticks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 84px;
+  margin-top: 6px;
+}
+.w-ticks i {
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(246, 243, 236, 0.22);
+}
+.w-ticks i[data-hi="true"] {
+  background: #f6e7b8;
+  box-shadow: 0 0 9px rgba(255, 214, 102, 0.7);
+}
+.w-spark {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 4px;
+}
+.w-spark path {
+  fill: none;
+  stroke: #f6f3ec;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px rgba(246, 243, 236, 0.5));
+}
+.w-code pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #050506;
+  font: 11px/1.6 var(--font-geist-mono), monospace;
+  color: rgba(246, 243, 236, 0.6);
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+.w-code .add {
+  color: #4ade80;
+}
+.w-code .del {
+  color: #ff8a6a;
+}
+
+/* Centered call to action sits over the mosaic. */
+.w-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px clamp(20px, 4vw, 56px);
+  text-align: center;
+  pointer-events: none;
+}
+.w-center > * {
+  pointer-events: auto;
+}
+.w-center::before {
+  content: "";
+  position: absolute;
+  inset: 22% 8% 22%;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, 0.94), rgba(5, 5, 6, 0.78) 70%, rgba(5, 5, 6, 0));
+  pointer-events: none;
+}
+.w-eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: rgba(246, 243, 236, 0.5);
+}
+.w-center h2 {
+  margin: 0;
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+  font-size: clamp(38px, 5.2vw, 76px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: #f6f3ec;
+  text-wrap: balance;
+}
+.w-center > p {
+  margin: 18px 0 32px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  color: rgba(246, 243, 236, 0.6);
+}
+.w-center > p a {
+  color: rgba(246, 243, 236, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.w-center .pf {
+  width: min(100%, 720px);
+}
+.w-center .hx-entry {
+  max-width: none;
+  height: 72px;
+}
+.w-center .hx-submit {
+  height: 54px;
+}
+
+/* Responsive: fewer columns, and only as many as fit. */
+@media (max-width: 1100px) {
+  .w-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .w-col:nth-child(n + 6) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .w-wall {
+    height: 900px;
+  }
+  .w-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .w-col:nth-child(n + 3) {
+    display: none;
+  }
+  .w-center::before {
+    inset: 8% 0;
+    background: rgba(5, 5, 6, 0.9);
+    border-radius: 0;
+  }
+  .w-center .hx-entry {
+    height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-track {
+    animation: none;
+  }
+}

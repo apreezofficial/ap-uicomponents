@@ -4,6 +4,7 @@ import "./globals.css";
 import "./nav-hero.css";
 import "./sections.css";
 import "./pages.css";
+import "./wall.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
