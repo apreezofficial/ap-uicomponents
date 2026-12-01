@@ -16,7 +16,7 @@ const display = Inter_Tight({
   weight: ["400", "500"],
 });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.apcodesphere.xyz";
 const TITLE = "AP UI — Interface parts, ready to ship.";
 const DESCRIPTION =
   "Accessible, themeable React components for Next.js and Tailwind. Copy the parts you need into your repo and own the code.";
