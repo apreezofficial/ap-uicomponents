@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GitBranch, Mail } from "lucide-react";
 import { BrandMark } from "./site-nav";
 
@@ -5,40 +6,40 @@ const columns = [
   {
     title: "Product",
     links: [
-      ["Components", "#library"],
-      ["Design tokens", "#developers"],
-      ["CLI", "#developers"],
-      ["Templates", "#developers"],
-      ["Roadmap", "#footer"],
+      ["Components", "/components"],
+      ["Design tokens", "/tokens"],
+      ["CLI", "/cli"],
+      ["Templates", "/design-systems"],
+      ["Roadmap", "/changelog"],
     ],
   },
   {
     title: "Frameworks",
     links: [
-      ["Next.js", "#developers"],
-      ["React", "#developers"],
-      ["Vite", "#developers"],
-      ["Astro", "#developers"],
+      ["Next.js", "/docs"],
+      ["React", "/docs"],
+      ["Vite", "/docs"],
+      ["Astro", "/docs"],
     ],
   },
   {
     title: "Resources",
     links: [
-      ["Docs", "#developers"],
-      ["Guides", "#library"],
-      ["Changelog", "#footer"],
-      ["Accessibility", "#library"],
+      ["Docs", "/docs"],
+      ["Guides", "/docs"],
+      ["Changelog", "/changelog"],
+      ["Accessibility", "/accessibility"],
       ["Support", "mailto:apreezofficial@gmail.com"],
     ],
   },
   {
     title: "Company",
     links: [
-      ["About", "#library"],
+      ["About", "/community"],
       ["X (@exdeveloper__)", "https://x.com/exdeveloper__"],
       ["Privacy", "#footer"],
       ["Contact", "mailto:apreezofficial@gmail.com"],
-      ["GitHub", "https://github.com/topics/react-components"],
+      ["GitHub", "https://github.com/adedo-web/ap-uicomponents"],
     ],
   },
 ] as const;
@@ -49,10 +50,10 @@ export function SiteFooter() {
       <div className="ft-frame">
         <div className="ft-top">
           <div className="ft-brand">
-            <a href="#" aria-label="AP UI home">
+            <Link href="/" aria-label="AP UI home">
               <BrandMark id="ft-orb" />
               <span>AP UI</span>
-            </a>
+            </Link>
             <p>Interface parts, ready to ship.</p>
           </div>
           <div className="ft-cols">
@@ -77,7 +78,7 @@ export function SiteFooter() {
             <a href="#footer">Terms</a>
             <span className="ft-social">
               <a
-                href="https://github.com/topics/react-components"
+                href="https://github.com/adedo-web/ap-uicomponents"
                 aria-label="Source on GitHub"
               >
                 <GitBranch size={20} aria-hidden="true" />

@@ -3,6 +3,7 @@ import { Inter, Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./nav-hero.css";
 import "./sections.css";
+import "./pages.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],

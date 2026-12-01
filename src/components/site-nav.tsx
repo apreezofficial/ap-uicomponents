@@ -1,4 +1,6 @@
 "use client";
+
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BookOpen,
@@ -29,19 +31,19 @@ const groups: Group[] = [
       {
         label: "Components",
         desc: "48 accessible, themeable parts",
-        href: "#library",
+        href: "/components",
         icon: Boxes,
       },
       {
         label: "Design tokens",
         desc: "One palette for every part",
-        href: "#developers",
+        href: "/tokens",
         icon: Palette,
       },
       {
         label: "CLI",
         desc: "Add parts from your terminal",
-        href: "#developers",
+        href: "/cli",
         icon: SquareTerminal,
       },
     ],
@@ -52,19 +54,19 @@ const groups: Group[] = [
       {
         label: "Startups",
         desc: "Ship a polished UI this week",
-        href: "#library",
+        href: "/startups",
         icon: Rocket,
       },
       {
         label: "Design systems",
         desc: "A base you fully own",
-        href: "#developers",
+        href: "/design-systems",
         icon: Blocks,
       },
       {
         label: "Agencies",
         desc: "Reuse parts across clients",
-        href: "#start",
+        href: "/agencies",
         icon: Building2,
       },
     ],
@@ -75,25 +77,25 @@ const groups: Group[] = [
       {
         label: "Docs",
         desc: "Guides and API reference",
-        href: "#developers",
+        href: "/docs",
         icon: BookOpen,
       },
       {
         label: "Accessibility",
         desc: "Keyboard and screen reader notes",
-        href: "#library",
+        href: "/accessibility",
         icon: LayoutTemplate,
       },
       {
         label: "Changelog",
         desc: "What shipped, release by release",
-        href: "#footer",
+        href: "/changelog",
         icon: History,
       },
       {
         label: "Community",
         desc: "Questions, ideas, showcase",
-        href: "#footer",
+        href: "/community",
         icon: Users,
       },
     ],
@@ -213,10 +215,10 @@ export function SiteNav() {
         className={`an-header ${scrolled || mobileOpen ? "is-scrolled" : ""}`}
       >
         <div className="an-left">
-          <a href="#" aria-label="AP UI home" className="an-brand">
+          <Link href="/" aria-label="AP UI home" className="an-brand">
             <BrandMark />
             <span>AP UI</span>
-          </a>
+          </Link>
           <span className="an-divider" aria-hidden="true" />
           <nav aria-label="Main navigation" className="an-links">
             {groups.map((group) => {
@@ -279,7 +281,7 @@ export function SiteNav() {
             })}
             <a
               className="an-plain"
-              href="https://github.com/topics/react-components"
+              href="https://github.com/adedo-web/ap-uicomponents"
             >
               GitHub
             </a>
@@ -330,7 +332,10 @@ export function SiteNav() {
           </section>
         ))}
         <section aria-label="GitHub">
-          <a href="https://github.com/topics/react-components" onClick={close}>
+          <a
+            href="https://github.com/adedo-web/ap-uicomponents"
+            onClick={close}
+          >
             GitHub
           </a>
         </section>
