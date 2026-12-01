@@ -537,7 +537,7 @@
   opacity: 0.55;
 }
 .hx-dash[data-state="active"] i {
-  animation: hx-fill 6.5s linear both;
+  animation: hx-fill 3.25s linear both;
 }
 @keyframes hx-fill {
   to { transform: scaleX(1); }
@@ -564,8 +564,8 @@
   stroke: rgba(255, 255, 255, 0.28);
 }
 .hx-grid g {
-  animation: fade-in 0.8s var(--ease-focus) both;
-  animation-delay: calc(var(--i) * 70ms + 200ms);
+  animation: fade-in 0.4s var(--ease-focus) both;
+  animation-delay: calc(var(--i) * 35ms + 100ms);
 }
 .hx-grid text,
 .hx-axis text {
@@ -574,15 +574,15 @@
   font-size: 11.5px;
 }
 .hx-axis {
-  animation: fade-in 0.8s var(--ease-focus) 0.4s both;
+  animation: fade-in 0.4s var(--ease-focus) 0.2s both;
 }
 .hx-stem {
   stroke: rgba(255, 255, 255, 0.8);
   stroke-width: 1;
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: hx-stem 1.1s var(--ease-focus) both;
-  animation-delay: calc(var(--i) * 55ms + 500ms);
+  animation: hx-stem 0.55s var(--ease-focus) both;
+  animation-delay: calc(var(--i) * 27.5ms + 250ms);
   --o: 0.1;
   opacity: var(--o);
   transition: opacity 0.5s var(--ease-focus);
@@ -606,7 +606,7 @@
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: hx-draw 1.4s var(--ease-quart) 0.2s forwards;
+  animation: hx-draw 0.7s var(--ease-quart) 0.1s forwards;
 }
 @keyframes hx-draw {
   to { stroke-dashoffset: 0; }
@@ -616,8 +616,8 @@
   position: absolute;
   width: 0;
   height: 0;
-  animation: hx-pt-in 0.7s var(--ease-focus) both;
-  animation-delay: calc(var(--i) * 55ms + 950ms);
+  animation: hx-pt-in 0.35s var(--ease-focus) both;
+  animation-delay: calc(var(--i) * 27.5ms + 475ms);
 }
 @keyframes hx-pt-in {
   from { opacity: 0; transform: scale(0.4); }

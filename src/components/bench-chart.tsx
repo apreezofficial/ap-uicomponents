@@ -40,7 +40,7 @@ const PHASES: { group: Group | "All"; title: string }[] = [
   { group: "Navigation", title: "Navigation: clear paths, keyboard first" },
 ];
 
-const PHASE_MS = 6500;
+const PHASE_MS = 3250;
 const W = 743;
 const H = 558;
 const X0 = 70;
