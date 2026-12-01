@@ -1,0 +1,64 @@
+/* Button styles. Copy this file with button.tsx; it only uses shared tokens. */
+.ap-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font:
+    500 14px/1.4 var(--font-inter),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-standard),
+    transform 0.15s var(--ease-out),
+    box-shadow 0.2s;
+}
+.ap-button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.ap-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.ap-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ap-button-sm {
+  height: 32px;
+  padding: 0 12px;
+}
+.ap-button-md {
+  height: 40px;
+  padding: 0 18px;
+}
+.ap-button-lg {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+.ap-button-primary {
+  background: #1a1a1a;
+  color: #f9f7f2;
+}
+.ap-button-primary:hover:not(:disabled) {
+  background: #2b2a27;
+}
+.ap-button-soft {
+  background: #ede9dd;
+  color: #1a1a1a;
+}
+.ap-button-soft:hover:not(:disabled) {
+  background: #e3dfcf;
+}
+.ap-button-ghost {
+  background: transparent;
+  color: #46433d;
+}
+.ap-button-ghost:hover:not(:disabled) {
+  background: #ede9dd;
+}
