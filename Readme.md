@@ -1,6 +1,6 @@
 # AP UI
 
-A Next.js 16 marketing and documentation site for AP UI, built from [the PRD](docs/PRD.md). Uses React 19, TypeScript, Tailwind 4, Inter, Inter Tight, and Geist Mono.
+A Next.js 16 marketing and documentation site for AP UI. Uses React 19, TypeScript, Tailwind 4, Inter, Inter Tight, and Geist Mono.
 
 ```sh
 npm install
